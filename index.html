@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Quiz App</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+</head>
+<body>
+    <div class="quiz-container">
+        <!-- Animated Background -->
+        <div class="bg-animation">
+            <div class="floating-shapes"></div>
+        </div>
+        
+        <!-- Sound Toggle -->
+        <button id="soundToggle" class="sound-toggle">
+            <i class="fas fa-volume-up"></i>
+        </button>
+        <!-- Start Screen -->
+        <div id="startScreen" class="screen active">
+            <div class="quiz-header animate__animated animate__fadeInDown">
+                <h1><i class="fas fa-brain"></i> Quiz Master</h1>
+                <p class="animate__animated animate__fadeIn animate__delay-1s">Test your knowledge across various categories!</p>
+                <div class="sparkles"></div>
+            </div>
+            
+            <div class="setup-section">
+                <div class="form-group">
+                    <label for="categorySelect"><i class="fas fa-folder"></i> Choose Category</label>
+                    <select id="categorySelect">
+                        <option value="all">All Categories</option>
+                        <option value="webdev">Web Development</option>
+                        <option value="math">Mathematics</option>
+                        <option value="gk">General Knowledge</option>
+                        <option value="science">Science</option>
+                        <option value="sports">Sports</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="difficultySelect"><i class="fas fa-tachometer-alt"></i> Difficulty Level</label>
+                    <select id="difficultySelect">
+                        <option value="easy">Easy</option>
+                        <option value="medium">Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="questionCount"><i class="fas fa-list-ol"></i> Number of Questions</label>
+                    <select id="questionCount">
+                        <option value="5">5 Questions</option>
+                        <option value="10">10 Questions</option>
+                        <option value="15">15 Questions</option>
+                        <option value="20">20 Questions</option>
+                    </select>
+                </div>
+            </div>
+            
+            <button id="startBtn" class="btn-primary animate__animated animate__bounceIn animate__delay-2s">
+                <i class="fas fa-play"></i> Start Quiz
+                <div class="btn-glow"></div>
+            </button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quizScreen" class="screen">
+            <div class="quiz-header animate__animated animate__fadeIn">
+                <div class="progress-info">
+                    <span id="questionNumber">Question 1 of 10</span>
+                    <div class="timer">
+                        <i class="fas fa-clock"></i>
+                        <span id="timer">00:00</span>
+                    </div>
+                    <div class="streak-indicator">
+                        <i class="fas fa-fire"></i>
+                        <span id="streakCount">0</span>
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                    <div class="progress-glow"></div>
+                </div>
+            </div>
+            
+            <div class="question-container animate__animated animate__fadeInUp">
+                <div class="question-header">
+                    <span id="categoryBadge" class="category-badge">Web Development</span>
+                    <span id="difficultyBadge" class="difficulty-badge easy">Easy</span>
+                    <div class="points-display">
+                        <i class="fas fa-star"></i>
+                        <span id="pointsValue">+10</span>
+                    </div>
+                </div>
+                <h2 id="questionText">Loading question...</h2>
+            </div>
+            
+            <div id="optionsContainer" class="options-container">
+                <!-- Options will be dynamically inserted here -->
+            </div>
+            
+            <div class="quiz-controls">
+                <button id="nextBtn" class="btn-secondary" disabled>
+                    Next <i class="fas fa-arrow-right"></i>
+                    <div class="btn-ripple"></div>
+                </button>
+            </div>
+            
+            <!-- Keyboard Hints -->
+            <div class="keyboard-hints">
+                <span>Press <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd> to select</span>
+                <span>Press <kbd>Enter</kbd> for next</span>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="resultsScreen" class="screen">
+            <div class="results-container animate__animated animate__zoomIn">
+                <div class="results-header">
+                    <i class="fas fa-trophy"></i>
+                    <h2>Quiz Complete!</h2>
+                    <div class="confetti-container"></div>
+                </div>
+                
+                <div class="score-display">
+                    <div class="score-circle">
+                        <span id="scorePercentage">0%</span>
+                    </div>
+                    <p id="scoreText">You scored 0 out of 0</p>
+                </div>
+                
+                <div class="results-stats">
+                    <div class="stat-item">
+                        <i class="fas fa-check-circle correct"></i>
+                        <span>Correct: <strong id="correctAnswers">0</strong></span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-times-circle incorrect"></i>
+                        <span>Wrong: <strong id="wrongAnswers">0</strong></span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Time: <strong id="totalTime">00:00</strong></span>
+                    </div>
+                </div>
+                
+                <div class="performance-message">
+                    <p id="performanceMessage"></p>
+                    <div class="achievement-badges" id="achievementBadges">
+                        <!-- Achievements will be added dynamically -->
+                    </div>
+                </div>
+                
+                <div class="results-actions">
+                    <button id="restartBtn" class="btn-primary">
+                        <i class="fas fa-redo"></i> Try Again
+                    </button>
+                    <button id="homeBtn" class="btn-secondary">
+                        <i class="fas fa-home"></i> Home
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    
+    <!-- Canvas for particle effects -->
+    <canvas id="particleCanvas"></canvas>
+    
+    <!-- Audio elements -->
+    <audio id="correctSound" preload="auto"></audio>
+    <audio id="incorrectSound" preload="auto"></audio>
+    <audio id="clickSound" preload="auto"></audio>
+    <audio id="completeSound" preload="auto"></audio>
+</body>
+</html>
